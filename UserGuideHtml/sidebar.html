@@ -24,11 +24,12 @@
   }
 
   nav {
-    width: 250px;
+    width: 200px;
     background: #f2f2f2;
     height: 100vh;
     overflow-y: auto;
-    padding-top: 60px;
+    padding-top: 10px;
+     font-size: 12px;
     position: fixed;
     left: 0;
     top: 0;
@@ -49,10 +50,25 @@
     padding: 10px 15px;
     text-decoration: none;
     color: #000;
+    transition: background 0.3s;
   }
 
   nav a:hover {
     background-color: #d0d0ff;
+  }
+
+  /* ✅ Highlight current page */
+  nav a.active {
+    background-color: #018114;
+    color: white;
+    font-weight: bold;
+  }
+
+  /* ✅ Highlight parent toggle when a child page is active */
+  nav a.parent-active {
+    background-color: #34b54a;
+    color: white;
+    font-weight: bold;
   }
 
   .submenu {
@@ -75,20 +91,18 @@
   }
 
   main {
-    margin-left: 260px;
-    padding: 80px 20px;
+    margin-left: 200px;
+    padding: 40px 20px;
   }
 
-  .logo_sidebar{
+  .logo_sidebar {
     display: block;
     margin-left: auto;
     margin-right: auto;
     margin-top: -50px;
-    width: 150px;
+    width: 50px;
     height: auto;
     padding-bottom: 10px;
-    
-
   }
 </style>
 </head>
@@ -98,19 +112,19 @@
 
 <nav>
   <ul>
-    <!-- <li><a href="summary.html" class="active">Summary</a></li> -->
-   <a href="index.html">
-  <img src="image/hills logo.png" class="logo_sidebar" alt="Hills Logo">
-</a>
-    <li><a href="daily_transaction.html">Daily Summary</a></li>
-    <li><a href="login.html">Login</a></li>
-    <li><a href="signOn.html">Sign On</a></li>
+    <!-- <a href="index.html">
+      <img src="../image/hills logo.png" class="logo_sidebar" alt="Hills Logo">
+    </a> -->
+
+    <li><a href="../daily_transaction.html">Daily Summary</a></li>
+    <li><a href="../login.html">Login</a></li>
+    <li><a href="../signOn.html">Sign On</a></li>
 
     <li>
       <a href="#" class="toggle">Maintenance <span class="arrow">▾</span></a>
       <ul class="submenu">
         <li><a href="/Maintenance/clientRegistration.html">Client Registration</a></li>
-        <li><a href="loan-entry.html">Loan Entry</a></li>
+        <li><a href="loanEntry.html">Loan Entry</a></li>
         <li><a href="employee-data.html">Employee Data Entry</a></li>
 
         <li>
@@ -148,24 +162,56 @@
         <li><a href="processing-pastdue.html">Processing Past Due</a></li>
       </ul>
     </li>
+
     <li><a href="Main_menu.html">Main Menu Exit</a></li>
     <li><a href="mainMenuSystemExit.html">System Exit</a></li>
   </ul>
 </nav>
 
-
-
 <script>
-  // Toggle submenus when a dropdown is clicked
+    // Toggle submenus
   document.querySelectorAll('.toggle').forEach(toggle => {
-    toggle.addEventListener('click', (e) => {
+    toggle.addEventListener('click', e => {
       e.preventDefault();
       const submenu = toggle.nextElementSibling;
-      submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
-
       const arrow = toggle.querySelector('.arrow');
-      if (arrow) arrow.classList.toggle('open');
+
+      if (submenu.style.display === 'block') {
+        submenu.style.display = 'none';
+        arrow?.classList.remove('open');
+      } else {
+        submenu.style.display = 'block';
+        arrow?.classList.add('open');
+      }
     });
+  });
+
+  // ✅ Highlight current page and open its parent menus
+  const currentPath = window.location.pathname.replace(/\\/g, '/').toLowerCase();
+
+  document.querySelectorAll('nav a[href]').forEach(link => {
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('#')) return;
+
+    // normalize both paths for comparison
+    const linkPath = new URL(href, window.location.origin).pathname.toLowerCase();
+
+    // ✅ check if paths end the same (works for subfolders)
+    if (currentPath.endsWith(linkPath)) {
+      link.classList.add('active');
+
+      // open all parent submenus
+      let parentSubmenu = link.closest('.submenu');
+      while (parentSubmenu) {
+        parentSubmenu.style.display = 'block';
+        const parentToggle = parentSubmenu.previousElementSibling;
+        if (parentToggle && parentToggle.classList.contains('toggle')) {
+          parentToggle.classList.add('parent-active');
+          parentToggle.querySelector('.arrow')?.classList.add('open');
+        }
+        parentSubmenu = parentSubmenu.parentElement.closest('.submenu');
+      }
+    }
   });
 </script>
 

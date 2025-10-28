@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System User Guide</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    margin: 0;
+  }
+
+  header {
+    background-color: #1E3A8A;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  nav {
+    width: 250px;
+    background: #f2f2f2;
+    height: 100vh;
+    overflow-y: auto;
+    padding-top: 60px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    border-right: 1px solid #ccc;
+  }
+
+  nav ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  nav li {
+    border-bottom: 1px solid #ddd;
+  }
+
+  nav a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #000;
+  }
+
+  nav a:hover {
+    background-color: #d0d0ff;
+  }
+
+  .submenu {
+    display: none;
+    background: #fafafa;
+    padding-left: 15px;
+  }
+
+  .toggle {
+    cursor: pointer;
+  }
+
+  .arrow {
+    float: right;
+    transition: transform 0.2s;
+  }
+
+  .arrow.open {
+    transform: rotate(180deg);
+  }
+
+  main {
+    margin-left: 260px;
+    padding: 80px 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>System User Guide</header>
+<div id="sidebar"></div>
+<script>
+  fetch('sidebar.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('sidebar').innerHTML = data;
+      // re-run sidebar script if it contains toggles
+      document.querySelectorAll('.toggle').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+          e.preventDefault();
+          const submenu = toggle.nextElementSibling;
+          submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+          const arrow = toggle.querySelector('.arrow');
+          if (arrow) arrow.classList.toggle('open');
+        });
+      });
+    });
+</script>
+
+
+<main>
+  <h1>Welcome to the System User Guide</h1>
+  <p>Select an item from the sidebar to begin.</p>
+</main>
+
+<!-- <script>
+  // Toggle submenus when a dropdown is clicked
+  document.querySelectorAll('.toggle').forEach(toggle => {
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      const submenu = toggle.nextElementSibling;
+      submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+
+      const arrow = toggle.querySelector('.arrow');
+      if (arrow) arrow.classList.toggle('open');
+    });
+  });
+</script> -->
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System User Guide</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    margin: 0;
+  }
+
+  header {
+    background-color: #1E3A8A;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+
+  nav {
+    width: 250px;
+    background: #f2f2f2;
+    height: 100vh;
+    overflow-y: auto;
+    padding-top: 60px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    border-right: 1px solid #ccc;
+  }
+
+  nav ul {
+    list-style-type: none;
+    padding: 0;
+  }
+
+  nav li {
+    border-bottom: 1px solid #ddd;
+  }
+
+  nav a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #000;
+  }
+
+  nav a:hover {
+    background-color: #d0d0ff;
+  }
+
+  .submenu {
+    display: none;
+    background: #fafafa;
+    padding-left: 15px;
+  }
+
+  .toggle {
+    cursor: pointer;
+  }
+
+  .arrow {
+    float: right;
+    transition: transform 0.2s;
+  }
+
+  .arrow.open {
+    transform: rotate(180deg);
+  }
+
+  main {
+    margin-left: 260px;
+    padding: 80px 20px;
+  }
+</style>
+</head>
+<body>
+
+<header>System User Guide</header>
+
+<nav>
+  <ul>
+    <li><a href="summary.html" class="active">Summary</a></li>
+    <li><a href="daily-summary.html">Daily Summary</a></li>
+    <li><a href="main-menu-exit.html">Main Menu Exit</a></li>
+    <li><a href="system-exit.html">System Exit</a></li>
+
+    <li>
+      <a href="#" class="toggle">Maintenance <span class="arrow">▾</span></a>
+      <ul class="submenu">
+        <li><a href="client-registration.html">Client Registration</a></li>
+        <li><a href="loan-entry.html">Loan Entry</a></li>
+        <li><a href="employee-data.html">Employee Data Entry</a></li>
+
+        <li>
+          <a href="#" class="toggle">Branch Center Group <span class="arrow">▾</span></a>
+          <ul class="submenu">
+            <li><a href="branch.html">Branch</a></li>
+            <li><a href="center.html">Center</a></li>
+            <li><a href="group.html">Group</a></li>
+          </ul>
+        </li>
+
+        <li>
+          <a href="#" class="toggle">Reg Prov Muni Brgy <span class="arrow">▾</span></a>
+          <ul class="submenu">
+            <li><a href="region.html">Region</a></li>
+            <li><a href="province.html">Province</a></li>
+            <li><a href="municipality.html">Municipality</a></li>
+            <li><a href="barangay.html">Barangay</a></li>
+          </ul>
+        </li>
+
+        <li><a href="add-new-user.html">Add New User</a></li>
+        <li><a href="change-password.html">Change Password</a></li>
+        <li><a href="deduction-upon-release.html">Deduction Upon Release</a></li>
+      </ul>
+    </li>
+
+    <li>
+      <a href="#" class="toggle">Processing <span class="arrow">▾</span></a>
+      <ul class="submenu">
+        <li><a href="loan-release.html">Loan Release Posting</a></li>
+        <li><a href="close-daily.html">Closing Daily Transaction</a></li>
+        <li><a href="close-monthly.html">Closing Monthly Transaction</a></li>
+        <li><a href="close-yearly.html">Closing Yearly Transaction</a></li>
+        <li><a href="processing-pastdue.html">Processing Past Due</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+
+
+<script>
+  // Toggle submenus when a dropdown is clicked
+  document.querySelectorAll('.toggle').forEach(toggle => {
+    toggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      const submenu = toggle.nextElementSibling;
+      submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+
+      const arrow = toggle.querySelector('.arrow');
+      if (arrow) arrow.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+.main-ol {
+            list-style-type: decimal;
+            list-style-position: outside;
+            padding-left: 1.5rem;
+        }
+        .main-ol > li::marker {
+            font-weight: bold;
+            color: #0067f7; /* Same as main text color */
+        }
+        /* Style for sub-lists to match the image (bullet points) */
+        .sub-ul {
+            list-style-type: disc;
+            list-style-position: outside;
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            padding-left: 0.5rem;
+        }
+a {
+  color: blue;
+  text-decoration: underline;
+}
+
+a:link {
+  color: blue; /* normal link */
+  text-decoration: underline;
+}

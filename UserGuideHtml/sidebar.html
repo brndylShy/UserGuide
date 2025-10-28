@@ -13,7 +13,7 @@
   }
 
   header {
-    background-color: #1E3A8A;
+    background-color: #018114;
     color: white;
     padding: 10px;
     text-align: center;
@@ -78,6 +78,18 @@
     margin-left: 260px;
     padding: 80px 20px;
   }
+
+  .logo_sidebar{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: -50px;
+    width: 150px;
+    height: auto;
+    padding-bottom: 10px;
+    
+
+  }
 </style>
 </head>
 <body>
@@ -86,15 +98,18 @@
 
 <nav>
   <ul>
-    <li><a href="summary.html" class="active">Summary</a></li>
-    <li><a href="daily-summary.html">Daily Summary</a></li>
-    <li><a href="main-menu-exit.html">Main Menu Exit</a></li>
-    <li><a href="system-exit.html">System Exit</a></li>
+    <!-- <li><a href="summary.html" class="active">Summary</a></li> -->
+   <a href="index.html">
+  <img src="image/hills logo.png" class="logo_sidebar" alt="Hills Logo">
+</a>
+    <li><a href="daily_transaction.html">Daily Summary</a></li>
+    <li><a href="login.html">Login</a></li>
+    <li><a href="signOn.html">Sign On</a></li>
 
     <li>
       <a href="#" class="toggle">Maintenance <span class="arrow">▾</span></a>
       <ul class="submenu">
-        <li><a href="client-registration.html">Client Registration</a></li>
+        <li><a href="/Maintenance/clientRegistration.html">Client Registration</a></li>
         <li><a href="loan-entry.html">Loan Entry</a></li>
         <li><a href="employee-data.html">Employee Data Entry</a></li>
 
@@ -133,6 +148,8 @@
         <li><a href="processing-pastdue.html">Processing Past Due</a></li>
       </ul>
     </li>
+    <li><a href="Main_menu.html">Main Menu Exit</a></li>
+    <li><a href="mainMenuSystemExit.html">System Exit</a></li>
   </ul>
 </nav>
 

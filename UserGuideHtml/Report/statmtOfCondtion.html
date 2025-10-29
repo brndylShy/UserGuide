@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+</head>
+<body>
+        <header>System User Guide</header>
+<div id="sidebar"></div>
+<script>
+   // ✅ Load sidebar.html
+  fetch('../sidebar.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('sidebar').innerHTML = data;
+
+      // ✅ After sidebar loads, run this script
+      const currentPath = window.location.pathname.replace(/\\/g, '/').toLowerCase();
+
+      document.querySelectorAll('#sidebar nav a[href]').forEach(link => {
+        const href = link.getAttribute('href');
+        if (!href || href.startsWith('#')) return;
+
+        const linkPath = new URL(href, window.location.origin).pathname.toLowerCase();
+
+        // ✅ Works even for subfolders like /Maintenance/...
+        if (currentPath.endsWith(linkPath)) {
+          link.classList.add('active');
+
+          // Open submenu chain
+          let parentSubmenu = link.closest('.submenu');
+          while (parentSubmenu) {
+            parentSubmenu.style.display = 'block';
+            const parentToggle = parentSubmenu.previousElementSibling;
+            if (parentToggle && parentToggle.classList.contains('toggle')) {
+              parentToggle.classList.add('parent-active');
+              parentToggle.querySelector('.arrow')?.classList.add('open');
+            }
+            parentSubmenu = parentSubmenu.parentElement.closest('.submenu');
+          }
+        }
+      });
+
+      // ✅ Enable submenu toggles
+      document.querySelectorAll('#sidebar .toggle').forEach(toggle => {
+        toggle.addEventListener('click', e => {
+          e.preventDefault();
+          const submenu = toggle.nextElementSibling;
+          submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
+          toggle.querySelector('.arrow')?.classList.toggle('open');
+        });
+      });
+    });
+</script>
+<main>
+  <h1>STATEMENT OF CONDITION</h1>
+</main>
+</body>
+</html>
